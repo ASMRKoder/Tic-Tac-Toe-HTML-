@@ -1,0 +1,751 @@
+<!doctype html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Bangers&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+--primary-color:#9C27B0;
+--secondary-color:#FFD600;
+--dark-bg:#121212;
+--light-bg:#1E1E1E;
+--text-color:#fff;
+--dark-text-color:#333;
+--neutral-color:#444;
+--error-color:#F44336;
+--win-color:#4CAF50;
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Bangers',cursive;
+user-select:none;
+letter-spacing:2px;
+}
+body{
+background:var(--dark-bg);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:0;
+touch-action:manipulation;
+color:var(--text-color);
+overflow:hidden;
+}
+.start-screen,
+.container{
+display:none;
+width:100%;
+height:100%;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+animation:fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn{
+from{opacity:0;transform:scale(0.95);}
+to{opacity:1;transform:scale(1);}
+}
+.container{
+padding-bottom:90px;
+}
+.splash-screen{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:fixed;
+top:0;
+left:0;
+background:var(--dark-bg);
+z-index:200;
+}
+.splash-screen .logotype{
+font-family:'Raleway',sans-serif;
+display:flex;
+flex-direction:column;
+align-items:center;
+animation:logo-reveal 3s ease-in-out forwards;
+}
+.logotype .logo-main{
+font-weight:700;
+font-size:6rem;
+color:var(--secondary-color);
+letter-spacing:2px;
+line-height:1;
+}
+.logotype .logo-sub{
+font-weight:300;
+font-size:1.5rem;
+color:#E0E0E0;
+letter-spacing:9px;
+text-transform:uppercase;
+margin-left:9px;
+}
+@keyframes logo-reveal{
+0%{opacity:0;transform:translateY(25px);}
+40%,70%{opacity:1;transform:translateY(0);text-shadow:0 0 15px rgba(255,214,0,0.4);}
+100%{opacity:0;transform:translateY(-15px);}
+}
+.start-screen h1,.game-title{
+font-family:'Lobster',cursive;
+font-size:4.5rem;
+margin-bottom:30px;
+color:var(--text-color);
+text-shadow:0 0 10px rgba(255,255,255,0.4);
+animation:glow 2s ease-in-out infinite alternate;
+}
+.game-title{
+font-size:3.5rem;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px rgba(255,255,255,0.4),0 0 20px rgba(255,255,255,0.3);}
+to{text-shadow:0 0 20px rgba(255,255,255,0.7),0 0 30px rgba(255,255,255,0.6);}
+}
+button{
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+transition:transform 0.2s,box-shadow 0.2s;
+color:var(--text-color);
+font-size:1.3rem;
+}
+button:active{
+transform:scale(0.95);
+}
+.start-screen button{
+width:100%;
+max-width:280px;
+padding:15px 20px;
+margin:10px 0;
+font-size:1.8rem;
+border-radius:12px;
+}
+.start-screen button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(255,255,255,0.2);
+}
+#single-player-btn,#multiplayer-btn{
+background:var(--text-color);
+color:var(--dark-text-color);
+}
+.controls{
+display:flex;
+justify-content:center;
+width:100%;
+max-width:380px;
+gap:10px;
+}
+.controls button{
+flex:1;
+background:var(--neutral-color);
+}
+#main-menu-btn{
+background:var(--text-color);
+color:var(--dark-text-color);
+}
+.game-info{
+display:flex;
+justify-content:space-between;
+width:100%;
+max-width:380px;
+margin-bottom:20px;
+}
+.player{
+background:var(--light-bg);
+padding:10px 15px;
+border-radius:10px;
+transition:all 0.3s;
+box-shadow:0 4px 6px rgba(0,0,0,0.1);
+width:48%;
+text-align:center;
+font-size:1.5rem;
+}
+#playerX.active{
+background-color:var(--primary-color);
+color:var(--text-color);
+transform:scale(1.05);
+}
+#playerO.active{
+background-color:var(--secondary-color);
+color:var(--dark-text-color);
+transform:scale(1.05);
+}
+.streak{
+background:var(--dark-bg);
+padding:5px 10px;
+border-radius:5px;
+font-size:1.2rem;
+margin-top:5px;
+}
+.game-board{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+width:100%;
+max-width:380px;
+margin-bottom:20px;
+}
+.cell{
+aspect-ratio:1/1;
+background:var(--light-bg);
+border-radius:12px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:6rem;
+cursor:pointer;
+transition:transform 0.2s,background-color 0.2s;
+box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+.cell:hover{
+transform:scale(0.98);
+background:#2a2a2a;
+}
+.cell.x,.cell.o{
+animation:pop-in 0.3s ease-out;
+}
+.cell.x{
+color:var(--primary-color);
+text-shadow:0 0 10px rgba(156,39,176,0.5);
+}
+.cell.o{
+color:var(--secondary-color);
+text-shadow:0 0 10px rgba(255,214,0,0.5);
+}
+@keyframes pop-in{
+0%{transform:scale(0.5);opacity:0;}
+80%{transform:scale(1.1);}
+100%{transform:scale(1);opacity:1;}
+}
+.game-board.winner .cell{
+opacity:0.3;
+transition:opacity 0.5s;
+}
+.game-board .winning-cell{
+opacity:1 !important;
+transform:scale(1.1);
+animation:pulse-winner 0.8s infinite;
+}
+.game-board.x-winner .winning-cell{
+background:rgba(156,39,176,0.2);
+box-shadow:0 0 15px rgba(156,39,176,0.5);
+}
+.game-board.o-winner .winning-cell{
+background:rgba(255,214,0,0.2);
+box-shadow:0 0 15px rgba(255,214,0,0.5);
+}
+@keyframes pulse-winner{
+0%{transform:scale(1.05);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1.05);}
+}
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:opacity 0.3s;
+z-index:100;
+}
+.modal.show{
+opacity:1;
+pointer-events:all;
+}
+.modal-content{
+background:var(--light-bg);
+padding:30px;
+border-radius:15px;
+text-align:center;
+transform:scale(0.8);
+transition:transform 0.3s;
+max-width:90%;
+width:380px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+.modal.show .modal-content{
+transform:scale(1);
+}
+.modal h2{
+margin-bottom:10px;
+font-size:2.8rem;
+color:var(--text-color);
+transition:color 0.5s ease-in-out;
+}
+.modal h2.win-color{color:var(--win-color);}
+.modal h2.loss-color{color:var(--error-color);}
+.modal h2.draw-color{color:var(--secondary-color);}
+.modal p{
+margin-bottom:20px;
+font-size:1.4rem;
+color:#ccc;
+line-height:1.5;
+}
+.modal p small{
+color:#aaa;
+font-style:italic;
+letter-spacing:1px;
+}
+#countdown-message{
+font-size:5rem !important;
+margin-top:20px;
+font-weight:bold;
+}
+.modal-content button{
+background:var(--text-color);
+color:var(--dark-text-color);
+width:100%;
+margin-top:10px;
+}
+.symbol-choices{
+display:flex;
+gap:10px;
+width:100%;
+}
+.modal input{
+width:100%;
+padding:12px;
+margin-bottom:10px;
+border-radius:8px;
+border:1px solid #555;
+background:var(--dark-bg);
+color:var(--text-color);
+font-size:1.3rem;
+text-align:center;
+}
+#name-error-message{
+color:var(--error-color);
+font-size:1.2rem;
+margin-top:-5px;
+margin-bottom:15px;
+height:20px;
+font-weight:normal;
+letter-spacing:1px;
+opacity:0;
+transition:opacity 0.3s ease-in-out;
+}
+#name-error-message.show{
+opacity:1;
+}
+</style>
+</head>
+<body>
+<audio id="click-sound" src="click.mp3" preload="auto"></audio>
+<audio id="move-sound" src="move.mp3" preload="auto"></audio>
+<audio id="win-sound" src="win.mp3" preload="auto"></audio>
+<audio id="draw-sound" src="draw.mp3" preload="auto"></audio>
+<audio id="swoosh-sound" src="swoosh.mp3" preload="auto"></audio>
+<div class="splash-screen" id="splash-screen">
+<div class="logotype">
+<span class="logo-main">Azan</span>
+<span class="logo-sub">Games</span>
+</div>
+</div>
+<div class="start-screen" id="start-screen">
+<h1>Tic Tac Toe</h1>
+<button id="single-player-btn">Single Player</button>
+<button id="multiplayer-btn">Multiplayer</button>
+</div>
+<div class="container" id="container">
+<h1 class="game-title">Tic Tac Toe</h1>
+<div class="game-info">
+<div class="player" id="playerX"><span id="playerXName">Player X</span><div class="streak" id="streakX">Streak: 0</div></div>
+<div class="player" id="playerO"><span id="playerOName">Player O</span><div class="streak" id="streakO">Streak: 0</div></div>
+</div>
+<div class="game-board" id="board">
+<div class="cell" data-index="0"></div>
+<div class="cell" data-index="1"></div>
+<div class="cell" data-index="2"></div>
+<div class="cell" data-index="3"></div>
+<div class="cell" data-index="4"></div>
+<div class="cell" data-index="5"></div>
+<div class="cell" data-index="6"></div>
+<div class="cell" data-index="7"></div>
+<div class="cell" data-index="8"></div>
+</div>
+<div class="controls">
+<button id="main-menu-btn">Main Menu</button>
+</div>
+</div>
+<div class="modal" id="modal">
+<div class="modal-content">
+<h2 id="modal-title">Game Over</h2>
+<p id="modal-message">Player X wins!</p>
+<button id="modal-button">Play Again</button>
+</div>
+</div>
+<div class="modal" id="name-modal">
+<div class="modal-content">
+<h2>Enter Player Names</h2>
+<p id="name-error-message"></p>
+<input type="text" id="player1-name-input" placeholder="Player 1 Name" maxlength="12"/>
+<input type="text" id="player2-name-input" placeholder="Player 2 Name" maxlength="12"/>
+<button id="start-multiplayer-game-btn">Flip Coin</button>
+</div>
+</div>
+<div class="modal" id="toss-modal">
+<div class="modal-content">
+<h2 id="toss-title">Toss Result</h2>
+<p id="toss-message"></p>
+</div>
+</div>
+<div class="modal" id="symbol-choice-modal">
+<div class="modal-content">
+<h2>Choose Your Symbol</h2>
+<p>
+The winner of each round starts the next game.
+<br/>
+<small>The AI is locked to unbeatable difficulty.</small>
+</p>
+<div class="symbol-choices">
+<button id="choose-x-btn">Play as X (Go First)</button>
+<button id="choose-o-btn">Play as O (Go Second)</button>
+</div>
+</div>
+</div>
+<div class="modal" id="countdown-modal">
+<div class="modal-content">
+<h2 id="countdown-title">Get Ready!</h2>
+<p id="countdown-message">3</p>
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+'use strict';
+const startScreen=document.getElementById('start-screen');
+const container=document.getElementById('container');
+const boardElement=document.getElementById('board');
+const cells=document.querySelectorAll('.cell');
+const playerXNameElement=document.getElementById('playerXName');
+const playerONameElement=document.getElementById('playerOName');
+const streakXElement=document.getElementById('streakX');
+const streakOElement=document.getElementById('streakO');
+const modal=document.getElementById('modal');
+const modalTitle=document.getElementById('modal-title');
+const modalMessage=document.getElementById('modal-message');
+const nameModal=document.getElementById('name-modal');
+const player1NameInput=document.getElementById('player1-name-input');
+const player2NameInput=document.getElementById('player2-name-input');
+const nameErrorMessage=document.getElementById('name-error-message');
+const tossModal=document.getElementById('toss-modal');
+const tossTitle=document.getElementById('toss-title');
+const tossMessage=document.getElementById('toss-message');
+const symbolChoiceModal=document.getElementById('symbol-choice-modal');
+const countdownModal=document.getElementById('countdown-modal');
+const countdownTitle=document.getElementById('countdown-title');
+const countdownMessage=document.getElementById('countdown-message');
+const sounds={
+click:document.getElementById('click-sound'),
+move:document.getElementById('move-sound'),
+win:document.getElementById('win-sound'),
+draw:document.getElementById('draw-sound'),
+swoosh:document.getElementById('swoosh-sound'),
+};
+let audioInitialized=false;
+function initAudio(){
+if(audioInitialized)return;
+Object.values(sounds).forEach(sound=>{
+if(sound){
+sound.play().then(()=>sound.pause()).catch(()=>{});
+}
+});
+audioInitialized=true;
+}
+function playSound(soundKey){
+if(!audioInitialized||!sounds[soundKey])return;
+const sound=sounds[soundKey];
+sound.currentTime=0;
+sound.play().catch(error=>console.error(`Audio play failed for ${soundKey}:`,error));
+}
+setTimeout(()=>{
+const splashScreen=document.getElementById('splash-screen');
+splashScreen.style.opacity='0';
+splashScreen.style.pointerEvents='none';
+setTimeout(()=>{
+splashScreen.style.display='none';
+startScreen.style.display='flex';
+},500);
+},3000);
+const winningCombinations=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let gameBoard=Array(9).fill('');
+let streaks={X:0,O:0};
+let playerXName='Player X';
+let playerOName='Player O';
+let currentPlayer='X';
+let startingPlayer='X';
+let isGameActive=true;
+let isAiMode=false;
+function runCountdown(title,callback){
+countdownTitle.textContent=title;
+countdownModal.classList.add('show');
+playSound('swoosh');
+let count=3;
+countdownMessage.textContent=count;
+const countdownInterval=setInterval(()=>{
+count--;
+if(count>0){
+countdownMessage.textContent=count;
+playSound('click');
+}else if(count===0){
+countdownMessage.textContent='GO!';
+playSound('win');
+}else{
+clearInterval(countdownInterval);
+countdownModal.classList.remove('show');
+if(callback)callback();
+}
+},800);
+}
+function initializeRound(){
+gameBoard=Array(9).fill('');
+isGameActive=true;
+currentPlayer=startingPlayer;
+playerXNameElement.textContent=`${playerXName} (X)`;
+playerONameElement.textContent=`${playerOName} (O)`;
+updatePlayerUI();
+cells.forEach(cell=>{
+cell.textContent='';
+cell.classList.remove('x','o','winning-cell');
+cell.style.animation='';
+});
+boardElement.classList.remove('winner','x-winner','o-winner');
+if(isAiMode&&currentPlayer==='O'&&playerOName==='AI'){
+setTimeout(aiMove,500);
+}else if(isAiMode&&currentPlayer==='X'&&playerXName==='AI'){
+setTimeout(aiMove,500);
+}
+}
+function startNewMatch(isAI){
+isAiMode=isAI;
+streaks={X:0,O:0};
+startScreen.style.display='none';
+container.style.display='flex';
+playSound('swoosh');
+initializeRound();
+}
+function handleCellClick(event){
+const isPlayerTurn=(currentPlayer==='X'&&playerXName!=='AI')||(currentPlayer==='O'&&playerOName!=='AI');
+if(!isPlayerTurn&&isAiMode)return;
+const index=parseInt(event.target.dataset.index,10);
+if(gameBoard[index]||!isGameActive)return;
+makeMove(index,currentPlayer);
+if(checkWin(gameBoard,currentPlayer)){
+handleWin(currentPlayer);
+return;
+}
+if(checkDraw()){
+handleDraw();
+return;
+}
+switchPlayer();
+if(isAiMode){
+setTimeout(aiMove,500);
+}
+}
+function makeMove(index,player){
+gameBoard[index]=player;
+cells[index].textContent=player;
+cells[index].classList.add(player.toLowerCase());
+playSound('move');
+}
+function switchPlayer(){
+currentPlayer=currentPlayer==='X'?'O':'X';
+updatePlayerUI();
+}
+function checkWin(board,player){
+return winningCombinations.some(c=>c.every(i=>board[i]===player));
+}
+function checkDraw(){
+return gameBoard.every(cell=>cell!=='');
+}
+function handleWin(player){
+isGameActive=false;
+streaks[player]++;
+startingPlayer=player;
+updatePlayerUI();
+playSound('win');
+const winningCombination=winningCombinations.find(c=>c.every(i=>gameBoard[i]===player));
+if(winningCombination){
+const winnerClass=player==='X'?'x-winner':'o-winner';
+boardElement.classList.add('winner',winnerClass);
+winningCombination.forEach(index=>cells[index].classList.add('winning-cell'));
+}
+setTimeout(()=>{
+const winnerName=(player==='X'?playerXName:playerOName);
+modalTitle.classList.remove('win-color','loss-color','draw-color');
+if(isAiMode){
+if(winnerName==='AI'){
+modalTitle.textContent='You Lose! 😢';
+modalTitle.classList.add('loss-color');
+}else{
+modalTitle.textContent='You Win! 🎉';
+modalTitle.classList.add('win-color');
+}
+}else{
+modalTitle.textContent=`${winnerName} Wins! 🏆`;
+modalTitle.classList.add('win-color');
+}
+modalMessage.innerHTML=`Current streak: ${streaks[player]}
+<br><br>
+<small>${winnerName} will start the next game.</small>`;
+modal.classList.add('show');
+playSound('swoosh');
+},1500);
+}
+function handleDraw(){
+isGameActive=false;
+startingPlayer=startingPlayer==='X'?'O':'X';
+playSound('draw');
+const nextStarterName=startingPlayer==='X'?playerXName:playerOName;
+modalTitle.classList.remove('win-color','loss-color','draw-color');
+modalTitle.textContent='It\'s a Draw! 🤝';
+modalTitle.classList.add('draw-color');
+modalMessage.innerHTML=`No one wins this round.
+<br><br>
+<small>The turn alternates. ${nextStarterName} will start next!</small>`;
+modal.classList.add('show');
+playSound('swoosh');
+}
+function updatePlayerUI(){
+document.getElementById('playerX').classList.toggle('active',currentPlayer==='X'&&isGameActive);
+document.getElementById('playerO').classList.toggle('active',currentPlayer==='O'&&isGameActive);
+streakXElement.textContent=`Streak: ${streaks.X}`;
+streakOElement.textContent=`Streak: ${streaks.O}`;
+}
+function aiMove(){
+const isAiTurn=(currentPlayer==='X'&&playerXName==='AI')||(currentPlayer==='O'&&playerOName==='AI');
+if(!isGameActive||!isAiTurn)return;
+const aiSymbol=playerXName==='AI'?'X':'O';
+const move=getAiMove(aiSymbol);
+makeMove(move,currentPlayer);
+if(checkWin(gameBoard,currentPlayer)){handleWin(currentPlayer);return;}
+if(checkDraw()){handleDraw();return;}
+switchPlayer();
+}
+function getAiMove(aiSymbol){
+return minimax(gameBoard,aiSymbol).index;
+}
+function minimax(currentBoard,player){
+const aiSymbol=playerXName==='AI'?'X':'O';
+const humanSymbol=aiSymbol==='X'?'O':'X';
+const availableSpots=currentBoard.map((cell,i)=>cell===''?i:null).filter(i=>i!==null);
+if(checkWin(currentBoard,humanSymbol))return{score:-10};
+if(checkWin(currentBoard,aiSymbol))return{score:10};
+if(availableSpots.length===0)return{score:0};
+const moves=[];
+for(const i of availableSpots){
+const move={index:i};
+currentBoard[i]=player;
+move.score=minimax(currentBoard,player===aiSymbol?humanSymbol:aiSymbol).score;
+currentBoard[i]='';
+moves.push(move);
+}
+let bestMove;
+if(player===aiSymbol){
+bestMove=moves.reduce((best,m)=>m.score>best.score?m:best,{score:-Infinity});
+}else{
+bestMove=moves.reduce((best,m)=>m.score<best.score?m:best,{score:+Infinity});
+}
+return bestMove;
+}
+document.body.addEventListener('click',initAudio,{once:true});
+document.body.addEventListener('touchend',initAudio,{once:true});
+document.querySelectorAll('button').forEach(button=>{
+button.addEventListener('click',()=>playSound('click'));
+});
+document.getElementById('single-player-btn').addEventListener('click',()=>{
+symbolChoiceModal.classList.add('show');
+playSound('swoosh');
+});
+document.getElementById('choose-x-btn').addEventListener('click',()=>{
+playerXName='You';
+playerOName='AI';
+startingPlayer='X';
+symbolChoiceModal.classList.remove('show');
+runCountdown('Get Ready!',()=>startNewMatch(true));
+});
+document.getElementById('choose-o-btn').addEventListener('click',()=>{
+playerXName='AI';
+playerOName='You';
+startingPlayer='X';
+symbolChoiceModal.classList.remove('show');
+runCountdown('Get Ready!',()=>startNewMatch(true));
+});
+document.getElementById('multiplayer-btn').addEventListener('click',()=>{
+player1NameInput.value='';
+player2NameInput.value='';
+nameErrorMessage.textContent='';
+nameErrorMessage.classList.remove('show');
+nameModal.classList.add('show');
+playSound('swoosh');
+});
+document.getElementById('start-multiplayer-game-btn').addEventListener('click',()=>{
+const finalPlayerName1=player1NameInput.value.trim()||'Player 1';
+const finalPlayerName2=player2NameInput.value.trim()||'Player 2';
+function showError(message){
+nameErrorMessage.textContent=message;
+nameErrorMessage.classList.add('show');
+}
+nameErrorMessage.classList.remove('show');
+if(finalPlayerName1.toLowerCase()===finalPlayerName2.toLowerCase()){
+showError("Player names must be different!");
+return;
+}
+if(finalPlayerName1.toLowerCase()==='ai'||finalPlayerName2.toLowerCase()==='ai'){
+showError("The name 'AI' is reserved. Please choose another name.");
+return;
+}
+nameModal.classList.remove('show');
+tossTitle.textContent="Flipping Coin...";
+tossMessage.innerHTML=" ";
+tossModal.classList.add('show');
+playSound('swoosh');
+setTimeout(()=>{
+if(Math.random()<0.5){
+playerXName=finalPlayerName1;
+playerOName=finalPlayerName2;
+}else{
+playerXName=finalPlayerName2;
+playerOName=finalPlayerName1;
+}
+startingPlayer='X';
+tossTitle.textContent="Toss Result";
+tossMessage.innerHTML=`${playerXName} is (X) and will go first!
+<br><br>
+<small>Winner of the round starts the next game.</small>`;
+playSound('win');
+setTimeout(()=>{
+tossModal.classList.remove('show');
+runCountdown('Game Starting!',()=>startNewMatch(false));
+},3500);
+},1500);
+});
+cells.forEach(cell=>cell.addEventListener('click',handleCellClick));
+document.getElementById('modal-button').addEventListener('click',()=>{
+modal.classList.remove('show');
+runCountdown('New Round!',initializeRound);
+});
+document.getElementById('main-menu-btn').addEventListener('click',()=>{
+container.style.display='none';
+startScreen.style.display='flex';
+playSound('swoosh');
+});
+});
+</script>
+</body>
+</html>
